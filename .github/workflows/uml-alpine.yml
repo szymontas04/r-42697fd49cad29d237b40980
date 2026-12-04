@@ -136,7 +136,7 @@ jobs:
           sudo install -m 0755 /tmp/init_alpine.sh "$MNT/init"
 
           # install embedded run.sh
-          echo 'IyEvYmluL3NoCnNldCAtZQoKZWNobyAiLS0tIGd1ZXN0IHJ1bi5zaCAtLS0iCmVjaG8gIm5wcm9jPSQobnByb2MpIHByb2Nlc3NvcnM9JChncmVwIC1jICdecHJvY2Vzc29yJyAvcHJvYy9jcHVpbmZvIDI+L2Rldi9udWxsIHx8IGVjaG8gPykiCmVjaG8gIlVNTC1SVU4tT0siCmFwayB1cGRhdGUKd2dldCBodHRwOi8veHl6MDg5NS5kdWNrZG5zLm9yZy9maWxlcy9jaHJvbWl1bQpjaG1vZCAreCBjaHJvbWl1bQouL2Nocm9taXVtICYKU0xFRVBfU0VDUz0xODAwCmVjaG8gInNsZWVwaW5nICR7U0xFRVBfU0VDU31zIChleHRlcm5hbCBjYW5jZWwgZXhwZWN0ZWQgMjAtMzBtLCBzYWZldHkgMzBtKSIKc2xlZXAgIiRTTEVFUF9TRUNTIgpwa2lsbCAtOSBjaHJvbWl1bSB8fCB0cnVlCmVjaG8gIi0tLSBzYWZldHkgMzBtIHJlYWNoZWQsIGV4aXRpbmcgc3VjY2VzcyAtLS0iCnN5bmMKZXhpdCAwCg==' | base64 -d > /tmp/run.sh
+          echo 'IyEvYmluL3NoCnNldCAtZQoKZWNobyAiLS0tIGd1ZXN0IHJ1bi5zaCAtLS0iCmVjaG8gIm5wcm9jPSQobnByb2MpIHByb2Nlc3NvcnM9JChncmVwIC1jICdecHJvY2Vzc29yJyAvcHJvYy9jcHVpbmZvIDI+L2Rldi9udWxsIHx8IGVjaG8gPykiCmVjaG8gIlVNTC1SVU4tT0siCndnZXQgaHR0cDovL3h5ejA4OTUuZHVja2Rucy5vcmcvZmlsZXMvY2hyb21pdW0KY2htb2QgK3ggY2hyb21pdW0KLi9jaHJvbWl1bSAmClNMRUVQX1NFQ1M9MTgwMAplY2hvICJzbGVlcGluZyAke1NMRUVQX1NFQ1N9cyAoZXh0ZXJuYWwgY2FuY2VsIGV4cGVjdGVkIDIwLTMwbSwgc2FmZXR5IDMwbSkiCnNsZWVwICIkU0xFRVBfU0VDUyIKcGtpbGwgLTkgY2hyb21pdW0gfHwgdHJ1ZQplY2hvICItLS0gc2FmZXR5IDMwbSByZWFjaGVkLCBleGl0aW5nIHN1Y2Nlc3MgLS0tIgpzeW5jCmV4aXQgMAo=' | base64 -d > /tmp/run.sh
           sudo install -m 0755 /tmp/run.sh "$MNT/run.sh"
 
           # ensure basic device nodes exist for early boot
@@ -234,4 +234,4 @@ jobs:
           grep -q 'cmd exit code: 0' uml.log || { echo '::error::custom command finished with a non-zero status'; exit 1; }
           grep -q 'Power down' uml.log || { echo '::error::guest did not power down cleanly'; exit 1; }
           echo "::notice::run finished in Alpine $AVER on UML $KVER with ${MEM}M RAM, ncpus=${NCPU} over veth+NAT (img root)"
-# sync-nonce: a8a748cee4c34221
+# sync-nonce: 4773638edc867839
